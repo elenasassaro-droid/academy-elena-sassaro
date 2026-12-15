@@ -1,0 +1,77 @@
+<h1 class="mb-1">Statistiche</h1>
+<p class="page-sub">Assegnazioni e completamenti per mese di assegnazione e categoria (le assegnazioni annullate non sono contate).</p>
+
+<!-- ===== Filtri: mese (della data di assegnazione), categoria, dipendente ===== -->
+<form class="row g-2 align-items-end mb-3" [formGroup]="filterForm" (ngSubmit)="search()">
+  <div class="col-6 col-md-3">
+    <label class="form-label" for="mese">Mese</label>
+    <input id="mese" type="month" class="form-control" formControlName="mese" />
+  </div>
+  <div class="col-6 col-md-3">
+    <label class="form-label" for="categoria">Categoria</label>
+    <select id="categoria" class="form-select" formControlName="categoria">
+      <option [ngValue]="null">Tutte</option>
+      @for (c of categorie(); track c) { <option [ngValue]="c">{{ c }}</option> }
+    </select>
+  </div>
+  <div class="col-6 col-md-3">
+    <label class="form-label" for="dipendente">Dipendente</label>
+    <select id="dipendente" class="form-select" formControlName="dipendente">
+      <option [ngValue]="null">Tutti</option>
+      @for (d of dipendenti(); track d.id) { <option [ngValue]="d.id">{{ d.fullName }}</option> }
+    </select>
+  </div>
+  <div class="col-6 col-md-2 d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Filtra</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="reset()">Reset</button>
+  </div>
+</form>
+
+@if (errorMessage()) { <div class="alert alert-danger py-2">{{ errorMessage() }}</div> }
+
+<!-- ===== Tabella ===== -->
+@if (loading()) {
+  <div class="text-center my-4"><div class="spinner-border text-primary"></div></div>
+} @else if (!righe().length) {
+  <div class="text-center text-muted my-5">Nessun dato per i filtri scelti</div>
+} @else {
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Mese</th>
+          <th>Categoria</th>
+          <th class="text-end">Assegnati</th>
+          <th class="text-end">Completati</th>
+          <th style="width: 30%">% completamento</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of righe(); track r.mese + r.categoria) {
+          <tr>
+            <td class="text-capitalize">{{ nomeMese(r.mese) }}</td>
+            <td>{{ r.categoria }}</td>
+            <td class="text-end">{{ r.numeroAssegnazioni }}</td>
+            <td class="text-end">{{ r.numeroCompletamenti }}</td>
+            <td>
+              <!-- barra di Bootstrap: una piccola "grafica" senza librerie -->
+              <div class="progress" style="height: 1.4rem">
+                <div class="progress-bar bg-success" [style.width.%]="r.percentualeCompletamento">
+                  {{ r.percentualeCompletamento | number: '1.0-2' }}%
+                </div>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr class="fw-bold">
+          <td colspan="2">Totale</td>
+          <td class="text-end">{{ totale().assegnazioni }}</td>
+          <td class="text-end">{{ totale().completamenti }}</td>
+          <td>{{ totale().percentuale | number: '1.0-2' }}%</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+}

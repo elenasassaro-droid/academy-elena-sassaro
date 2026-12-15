@@ -1,0 +1,19 @@
+# Configurazione per Render (facoltativa).
+# Su render.com: New -> Blueprint -> scegli il repository: crea il servizio da solo.
+# In alternativa crei a mano un "Web Service" con gli stessi valori.
+services:
+  - type: web
+    name: template-esame
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/ping
+    envVars:
+      - key: MONGO_URI
+        sync: false # te la chiede Render: incolla la stringa di MongoDB Atlas
+      - key: JWT_SECRET
+        generateValue: true # Render genera una stringa casuale
+      - key: JWT_EXPIRES_IN
+        value: 7d

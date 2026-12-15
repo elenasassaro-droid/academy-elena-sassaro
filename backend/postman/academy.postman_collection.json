@@ -1,0 +1,673 @@
+{
+  "info": {
+    "name": "Academy API",
+    "description": "Collezione per provare le API dell'Academy.\n\n1. Avvia il backend (npm run dev).\n2. Esegui 'Login Referente' (o 'Login Dipendente'): il token viene salvato da solo nella variabile {{token}}.\n3. Prova le altre richieste: hanno già l'header Authorization: Bearer {{token}}.\n\nCredenziali di test (dal seed): referente@academy.it, mario.rossi@academy.it, giulia.verdi@academy.it, luca.neri@academy.it - password Password1!",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "corsoId",
+      "value": ""
+    },
+    {
+      "key": "dipendenteId",
+      "value": ""
+    },
+    {
+      "key": "assegnazioneId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login Referente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"referente@academy.it\",\n  \"password\": \"Password1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login riuscito', () => pm.response.to.have.status(200));",
+                  "const res = pm.response.json();",
+                  "pm.collectionVariables.set('token', res.token); // usato da tutte le altre richieste"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Dipendente (Mario)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"mario.rossi@academy.it\",\n  \"password\": \"Password1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login riuscito', () => pm.response.to.have.status(200));",
+                  "const res = pm.response.json();",
+                  "pm.collectionVariables.set('token', res.token); // usato da tutte le altre richieste"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrazione (diventa Dipendente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Anna\",\n  \"lastName\": \"Neri\",\n  \"email\": \"anna.neri@academy.it\",\n  \"password\": \"Password1!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Utenti",
+      "item": [
+        {
+          "name": "Utente loggato",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Elenco dipendenti (Referente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/dipendenti",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "dipendenti"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const lista = pm.response.json();",
+                  "if (lista.length) pm.collectionVariables.set('dipendenteId', lista[0].id); // primo dipendente"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crea utente con ruolo (Referente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Paolo\",\n  \"lastName\": \"Gialli\",\n  \"email\": \"paolo.gialli@academy.it\",\n  \"password\": \"Password1!\",\n  \"ruolo\": \"Referente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Corsi (Referente)",
+      "item": [
+        {
+          "name": "Elenco corsi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/corsi?categoria=Sicurezza&attivo=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "corsi"
+              ],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "Sicurezza",
+                  "disabled": true
+                },
+                {
+                  "key": "attivo",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Spunta i parametri in Params per filtrare."
+          }
+        },
+        {
+          "name": "Crea corso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/corsi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "corsi"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titolo\": \"Primo soccorso\",\n  \"descrizione\": \"Nozioni base di primo soccorso\",\n  \"categoria\": \"Sicurezza\",\n  \"durataOre\": 4,\n  \"obbligatorio\": true,\n  \"attivo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('corsoId', pm.response.json().id); // usato dalle richieste dopo"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Dettaglio corso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/corsi/{{corsoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "corsi",
+                "{{corsoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Modifica corso",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/corsi/{{corsoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "corsi",
+                "{{corsoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"durataOre\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Disattiva corso",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/corsi/{{corsoId}}/disattiva",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "corsi",
+                "{{corsoId}}",
+                "disattiva"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Riattiva corso",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/corsi/{{corsoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "corsi",
+                "{{corsoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"attivo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Elimina corso (solo senza assegnazioni)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/corsi/{{corsoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "corsi",
+                "{{corsoId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assegnazioni",
+      "item": [
+        {
+          "name": "Elenco assegnazioni",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/assegnazioni-corsi?stato=Assegnato&categoria=Sicurezza&corso={{corsoId}}&dipendente={{dipendenteId}}&scadenzaEntro=2027-01-31",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assegnazioni-corsi"
+              ],
+              "query": [
+                {
+                  "key": "stato",
+                  "value": "Assegnato",
+                  "disabled": true
+                },
+                {
+                  "key": "categoria",
+                  "value": "Sicurezza",
+                  "disabled": true
+                },
+                {
+                  "key": "corso",
+                  "value": "{{corsoId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "dipendente",
+                  "value": "{{dipendenteId}}",
+                  "disabled": true
+                },
+                {
+                  "key": "scadenzaEntro",
+                  "value": "2027-01-31",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Il Dipendente vede solo le sue. Spunta i parametri in Params per filtrare."
+          }
+        },
+        {
+          "name": "Crea assegnazione (Referente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/assegnazioni-corsi",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assegnazioni-corsi"
+              ]
+            },
+            "description": "Prima esegui 'Crea corso' e 'Elenco dipendenti' per riempire corsoId e dipendenteId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"corso\": \"{{corsoId}}\",\n  \"dipendente\": \"{{dipendenteId}}\",\n  \"dataAssegnazione\": \"2026-12-15\",\n  \"dataScadenza\": \"2027-01-31\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('assegnazioneId', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Dettaglio assegnazione",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/assegnazioni-corsi/{{assegnazioneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assegnazioni-corsi",
+                "{{assegnazioneId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Modifica date (Referente)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/assegnazioni-corsi/{{assegnazioneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assegnazioni-corsi",
+                "{{assegnazioneId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dataAssegnazione\": \"2026-12-15\",\n  \"dataScadenza\": \"2027-02-28\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Completa",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/assegnazioni-corsi/{{assegnazioneId}}/completa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assegnazioni-corsi",
+                "{{assegnazioneId}}",
+                "completa"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Annulla (Referente)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/assegnazioni-corsi/{{assegnazioneId}}/annulla",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assegnazioni-corsi",
+                "{{assegnazioneId}}",
+                "annulla"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Elimina (Referente)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/assegnazioni-corsi/{{assegnazioneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assegnazioni-corsi",
+                "{{assegnazioneId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Statistiche (Referente)",
+      "item": [
+        {
+          "name": "Statistiche academy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/statistiche/academy?mese=2026-12&categoria=Sicurezza&dipendente={{dipendenteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "statistiche",
+                "academy"
+              ],
+              "query": [
+                {
+                  "key": "mese",
+                  "value": "2026-12",
+                  "disabled": true
+                },
+                {
+                  "key": "categoria",
+                  "value": "Sicurezza",
+                  "disabled": true
+                },
+                {
+                  "key": "dipendente",
+                  "value": "{{dipendenteId}}",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Spunta i parametri in Params per filtrare (mese nel formato yyyy-MM)."
+          }
+        }
+      ]
+    }
+  ]
+}

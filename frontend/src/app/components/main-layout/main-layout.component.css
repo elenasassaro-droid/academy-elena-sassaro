@@ -1,0 +1,49 @@
+/* Parte destra dell'app: topbar + contenuto (la sidebar ha il suo CSS) */
+.main { margin-left: 260px; min-height: 100vh; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 2rem;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+.breadcrumb-app { font-size: 0.9rem; color: #8a9590; }
+.breadcrumb-app strong { color: var(--text); font-weight: 500; }
+.user-box { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; }
+.user-name { font-weight: 600; font-size: 0.9rem; line-height: 1.2; }
+.user-role { font-size: 0.75rem; color: #8a9590; }
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--green-800);
+  font-weight: 600;
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.menu-toggle { display: none; }
+.content { padding: 2rem; max-width: 1400px; }
+
+/* login e registrazione: sfondo verde con il logo in alto */
+.auth-page {
+  min-height: 100vh;
+  padding: 3rem 1rem;
+  background: linear-gradient(135deg, var(--green-900), var(--green-700));
+}
+.auth-brand { display: flex; justify-content: center; align-items: center; gap: 0.8rem; color: #fff; margin-bottom: 2rem; }
+
+@media (max-width: 900px) {
+  .main { margin-left: 0; }
+  .menu-toggle { display: inline-flex; }
+  .topbar { padding: 0 1rem; }
+  .user-text { display: none; }
+  .content { padding: 1.25rem; }
+}

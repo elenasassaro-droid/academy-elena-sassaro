@@ -1,0 +1,203 @@
+/* =====================================================================
+   STILE GLOBALE ACADEMY (ispirato al design Figma)
+   Bootstrap resta la base: qui cambio i suoi colori con le variabili CSS
+   e tengo solo le classi condivise da più pagine (pannelli, tabelle, filtri, badge, modali).
+   ===================================================================== */
+
+/* ---------- 1. Palette e variabili (valori presi da figma-design.css) ---------- */
+:root {
+  --green-900: #123d32;
+  --green-800: #175343;
+  --green-700: #1f6b56;
+  --green-600: #27876b;
+  --green-500: #65c4a5;
+  --green-100: #e6f3ed;
+  --green-50: #f1f8f5;
+
+  --text: #17231f; /* "ink" nel design */
+  --text-muted: #68746f;
+  --border: #e4e9e7; /* "line" nel design */
+  --page-bg: #f6f8f7; /* "canvas" nel design */
+
+  /* variabili di Bootstrap: così bottoni, link, spinner ecc. diventano verdi */
+  --bs-primary: #1f6b56;
+  --bs-primary-rgb: 31, 107, 86;
+  --bs-success: #27876b;
+  --bs-success-rgb: 39, 135, 107;
+  --bs-danger: #bd4f49;
+  --bs-danger-rgb: 189, 79, 73;
+  --bs-link-color: #1f6b56;
+  --bs-link-color-rgb: 31, 107, 86;
+  --bs-link-hover-color: #123d32;
+  --bs-link-hover-color-rgb: 18, 61, 50;
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bs-body-color: #17231f;
+  --bs-body-bg: #f6f8f7;
+  --bs-border-color: #e4e9e7;
+}
+body { -webkit-font-smoothing: antialiased; }
+
+/* ---------- 2. Bottoni e form in verde ---------- */
+.btn { font-weight: 500; border-radius: 10px; }
+.btn-sm { border-radius: 8px; }
+.btn-primary {
+  --bs-btn-bg: var(--green-700);
+  --bs-btn-border-color: var(--green-700);
+  --bs-btn-hover-bg: var(--green-800);
+  --bs-btn-hover-border-color: var(--green-800);
+  --bs-btn-active-bg: var(--green-900);
+  --bs-btn-active-border-color: var(--green-900);
+  --bs-btn-disabled-bg: var(--green-700);
+  --bs-btn-disabled-border-color: var(--green-700);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--green-700);
+  --bs-btn-border-color: var(--green-700);
+  --bs-btn-hover-bg: var(--green-700);
+  --bs-btn-hover-border-color: var(--green-700);
+  --bs-btn-active-bg: var(--green-800);
+  --bs-btn-active-border-color: var(--green-800);
+}
+.btn-success {
+  --bs-btn-bg: var(--green-600);
+  --bs-btn-border-color: var(--green-600);
+  --bs-btn-hover-bg: var(--green-700);
+  --bs-btn-hover-border-color: var(--green-700);
+}
+.btn-outline-success {
+  --bs-btn-color: var(--green-600);
+  --bs-btn-border-color: var(--green-600);
+  --bs-btn-hover-bg: var(--green-600);
+  --bs-btn-hover-border-color: var(--green-600);
+}
+.btn-danger {
+  --bs-btn-bg: #bd4f49;
+  --bs-btn-border-color: #bd4f49;
+  --bs-btn-hover-bg: #a9433e;
+  --bs-btn-hover-border-color: #a9433e;
+}
+
+/* pulsanti piccoli nelle righe delle tabelle (Modifica, Disattiva, Riattiva, Elimina...) */
+.content .table .btn-sm { background: #fff; font-size: 0.78rem; font-weight: 600; border-radius: 6px; }
+.content .table .btn-outline-primary { border-color: #90b9aa; color: var(--green-700); }
+.content .table .btn-outline-primary:hover { background: var(--green-50); }
+.content .table .btn-outline-warning { border-color: #d9b46c; color: #9b6812; }
+.content .table .btn-outline-warning:hover { background: #fdf6e8; }
+.content .table .btn-outline-success { border-color: #73af95; color: #247255; }
+.content .table .btn-outline-success:hover { background: var(--green-50); }
+.content .table .btn-outline-danger { border-color: #e3a29e; color: #b94d47; }
+.content .table .btn-outline-danger:hover { background: #fff3f2; }
+.content .table .btn-outline-secondary { border-color: #cad4d0; color: #53615b; }
+.content .table .btn-outline-secondary:hover { background: var(--green-50); }
+.content .table .btn-success { color: #fff; background: var(--green-600); }
+
+.form-control, .form-select { border-radius: 8px; border-color: #dce2df; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--green-500);
+  box-shadow: 0 0 0 0.2rem rgba(39, 135, 107, 0.12);
+}
+.form-check-input:checked { background-color: var(--green-700); border-color: var(--green-700); }
+.form-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.3rem; }
+.progress { background-color: var(--green-50); border-radius: 999px; }
+.progress-bar { border-radius: 999px; }
+.alert { border-radius: 12px; }
+
+/* ---------- 3. Logo e titoli delle pagine (usati da più componenti) ----------
+   Lo stile di sidebar, topbar, dashboard e login sta nel .css del loro componente. */
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #eaf6f0;
+  color: var(--green-800);
+  font-weight: 800;
+  font-size: 1.3rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.brand-name { font-weight: 700; font-size: 1.2rem; line-height: 1.2; }
+.brand-sub { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: #9fbab1; }
+
+/* titolo e sottotitolo di ogni pagina */
+.content h1 { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+.page-sub { color: var(--text-muted); margin-bottom: 1.5rem; }
+
+/* ---------- 4. Pannelli, tabelle, filtri, card ---------- */
+.panel,
+.content .table-responsive,
+.content .card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 40, 32, 0.04);
+}
+.content .table { margin-bottom: 0; }
+.content .table > :not(caption) > * > * { padding: 0.85rem 1rem; }
+.content .table thead th,
+.table-light {
+  --bs-table-bg: #f7faf8;
+  --bs-table-color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.content .table tfoot td { background: #f7faf8; }
+
+/* tabelle con tante colonne (Assegnazioni, I miei corsi): celle più strette */
+.content .table-compatta > :not(caption) > * > * { padding: 0.6rem 0.55rem; font-size: 0.85rem; }
+.content .table-compatta .btn-sm { padding: 0.2rem 0.45rem; }
+
+/* i form dei filtri (sono sempre "row ... align-items-end") diventano un pannello */
+.content form.row.align-items-end {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.25rem 1rem 1rem;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* ---------- 5. Badge degli stati: pillola con pallino ---------- */
+.badge.stato {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge.stato::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.stato-assegnato { background: #e6f0ed; color: #2d745f; }
+.stato-completato { background: #e4f5ed; color: #2d805f; }
+.stato-scaduto { background: #faeae8; color: #ba5650; }
+.stato-annullato { background: #eef0ef; color: #6b7772; }
+
+/* riquadro rosso chiaro nei modali di conferma (elimina / annulla) */
+.confirm-copy {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  background: #fff7f6;
+  border: 1px solid #f3d8d5;
+  border-radius: 10px;
+  color: #655552;
+}
+.confirm-icon {
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f8dfdc;
+  color: #bc514a;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+/* ---------- 6. Modali ---------- */
+.modal-content { border: 0; border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15); }
+.modal-header, .modal-footer { border-color: var(--border); }
+.modal-backdrop.show { opacity: 0.35; }

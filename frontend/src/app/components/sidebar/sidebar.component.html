@@ -1,0 +1,75 @@
+<!-- sfondo scuro dietro al menu aperto (solo su schermi piccoli): cliccandolo si chiude -->
+<div class="sidebar-backdrop" [class.show]="open()" (click)="closed.emit()"></div>
+
+<aside class="sidebar" [class.open]="open()">
+  <div class="sidebar-brand">
+    <div class="brand-logo">A</div>
+    <div>
+      <div class="brand-name">Academy</div>
+      <div class="brand-sub">Learning hub</div>
+    </div>
+  </div>
+
+  <div class="sidebar-label">Menu principale</div>
+
+  @if (user(); as u) {
+    <!-- (click)="closed.emit()": su mobile, scelta una voce, il menu si chiude -->
+    <ul class="sidebar-nav" (click)="closed.emit()">
+      <li>
+        <a class="sidebar-link" routerLink="/home" routerLinkActive="active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+          Dashboard
+        </a>
+      </li>
+
+      @if (u.ruolo === 'Dipendente') {
+        <li>
+          <a class="sidebar-link" routerLink="/miei-corsi" routerLinkActive="active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            I miei corsi
+          </a>
+        </li>
+      } @else {
+        <li>
+          <a class="sidebar-link" routerLink="/corsi" routerLinkActive="active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            Catalogo corsi
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" routerLink="/assegnazioni" routerLinkActive="active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            Assegnazioni
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-link" routerLink="/statistiche" routerLinkActive="active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18" /><path d="M8 17v-6" /><path d="M13 17V7" /><path d="M18 17v-4" />
+            </svg>
+            Statistiche
+          </a>
+        </li>
+      }
+    </ul>
+  }
+
+  <div class="sidebar-footer">
+    <button type="button" class="sidebar-link" (click)="logout()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" />
+      </svg>
+      Esci
+    </button>
+  </div>
+</aside>

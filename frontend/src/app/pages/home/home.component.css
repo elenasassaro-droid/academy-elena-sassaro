@@ -1,0 +1,61 @@
+/* Dashboard: card con i numeri, riquadri con icona, accessi rapidi, pannello scadenze */
+
+/* card con i numeri */
+.stat-card {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.stat-label { font-size: 0.85rem; color: #4b5753; }
+.stat-value { font-size: 2rem; font-weight: 700; line-height: 1.15; color: var(--text); }
+.stat-hint { font-size: 0.75rem; color: #8a9590; }
+
+/* riquadro colorato con l'icona */
+.icon-tile {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--green-50);
+  color: var(--green-700);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.icon-tile svg { width: 22px; height: 22px; }
+.icon-tile.warning { background: #fcf1dc; color: #b47a1d; }
+.icon-tile.danger { background: #fbe9e8; color: #c5574f; }
+
+/* card di accesso rapido (con la freccia) */
+.quick-card {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.quick-card:hover { border-color: var(--green-500); box-shadow: 0 4px 14px rgba(16, 40, 32, 0.08); color: inherit; }
+.quick-title { font-weight: 600; }
+.quick-sub { font-size: 0.8rem; color: var(--text-muted); }
+.quick-arrow { margin-left: auto; color: #9aa5a0; width: 20px; height: 20px; }
+
+/* intestazione del pannello "Prossime scadenze" */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.panel-title { font-size: 1.05rem; font-weight: 600; margin: 0; }
+.panel-sub { font-size: 0.8rem; color: #8a9590; }

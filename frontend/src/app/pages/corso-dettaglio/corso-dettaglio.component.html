@@ -1,0 +1,43 @@
+<a routerLink="/miei-corsi" class="btn btn-link px-0 mb-3">&larr; Torna ai miei corsi</a>
+
+@if (successMessage()) { <div class="alert alert-success py-2">{{ successMessage() }}</div> }
+@if (errorMessage()) { <div class="alert alert-danger py-2">{{ errorMessage() }}</div> }
+
+@if (item(); as a) {
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span class="fw-bold">{{ a.corso.titolo }}</span>
+      <span class="badge" [class]="statoClass(a.stato)">{{ a.stato }}</span>
+    </div>
+    <div class="card-body">
+      <p>{{ a.corso.descrizione }}</p>
+      <!-- dl = lista "etichetta: valore" -->
+      <dl class="row mb-0">
+        <dt class="col-sm-4">Categoria</dt>
+        <dd class="col-sm-8">{{ a.corso.categoria }}</dd>
+
+        <dt class="col-sm-4">Durata prevista</dt>
+        <dd class="col-sm-8">{{ a.corso.durataOre }} ore</dd>
+
+        <dt class="col-sm-4">Obbligatorio</dt>
+        <dd class="col-sm-8">{{ a.corso.obbligatorio ? 'Sì' : 'No' }}</dd>
+
+        <dt class="col-sm-4">Data di assegnazione</dt>
+        <dd class="col-sm-8">{{ a.dataAssegnazione | date: 'dd/MM/yyyy' }}</dd>
+
+        <dt class="col-sm-4">Data di scadenza</dt>
+        <dd class="col-sm-8">{{ a.dataScadenza | date: 'dd/MM/yyyy' }}</dd>
+
+        <dt class="col-sm-4">Data di completamento</dt>
+        <dd class="col-sm-8">{{ (a.dataCompletamento | date: 'dd/MM/yyyy') ?? '-' }}</dd>
+      </dl>
+    </div>
+    @if (completabile(a.stato)) {
+      <div class="card-footer bg-white">
+        <button class="btn btn-success" (click)="segnaCompletato()">Segna come completato</button>
+      </div>
+    }
+  </div>
+} @else if (!errorMessage()) {
+  <div class="text-center my-4"><div class="spinner-border text-primary"></div></div>
+}

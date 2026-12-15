@@ -1,0 +1,134 @@
+@if (user(); as u) {
+  <h1 class="mb-1">{{ u.ruolo === 'Referente' ? 'Dashboard Academy' : 'Ciao ' + u.firstName }}</h1>
+  <p class="page-sub">
+    {{ u.ruolo === 'Referente' ? "Monitora l'andamento della formazione aziendale." : 'Ecco la situazione dei tuoi corsi.' }}
+  </p>
+
+  @if (assegnazioni() === undefined) {
+    <div class="text-center my-4"><div class="spinner-border text-primary"></div></div>
+  } @else {
+    <!-- ===== Numeri principali (stessa struttura per i due ruoli, cambiano solo i dati) ===== -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="icon-tile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <div>
+            <div class="stat-label">Da completare</div>
+            <div class="stat-value">{{ assegnati() }}</div>
+            <div class="stat-hint">assegnazioni in corso</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="icon-tile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <div>
+            <div class="stat-label">Completati</div>
+            <div class="stat-value">{{ percentuale() }}%</div>
+            <div class="stat-hint">{{ completati() }} corsi completati</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card">
+          <div class="icon-tile warning">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
+          <div>
+            <div class="stat-label">Scaduti</div>
+            <div class="stat-value">{{ scaduti() }}</div>
+            <div class="stat-hint">oltre la data di scadenza</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @if (u.ruolo === 'Dipendente') {
+      <!-- ===== DIPENDENTE: prossime scadenze ===== -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Prossime scadenze</h2>
+            <div class="panel-sub">I corsi da completare più vicini alla scadenza</div>
+          </div>
+          <a routerLink="/miei-corsi" class="btn btn-sm btn-outline-primary">Tutti i miei corsi</a>
+        </div>
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr><th>Corso</th><th>Categoria</th><th>Scadenza</th><th></th></tr>
+          </thead>
+          <tbody>
+            @for (a of prossimeScadenze(); track a.id) {
+              <tr>
+                <td class="fw-semibold">{{ a.corso.titolo }}</td>
+                <td>{{ a.corso.categoria }}</td>
+                <td>{{ a.dataScadenza | date: 'dd/MM/yyyy' }}</td>
+                <td class="text-end"><a [routerLink]="['/miei-corsi', a.id]">Dettaglio</a></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="4" class="text-center text-muted">Nessun corso da completare</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <!-- ===== REFERENTE: accesso rapido alle funzionalità ===== -->
+      <div class="row g-3">
+        <div class="col-md-4">
+          <a routerLink="/corsi" class="quick-card">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </div>
+            <div>
+              <div class="quick-title">Catalogo corsi</div>
+              <div class="quick-sub">Crea, modifica e disattiva i corsi</div>
+            </div>
+            <svg class="quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <a routerLink="/assegnazioni" class="quick-card">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div>
+              <div class="quick-title">Assegnazioni</div>
+              <div class="quick-sub">Assegna e monitora i corsi</div>
+            </div>
+            <svg class="quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+          </a>
+        </div>
+        <div class="col-md-4">
+          <a routerLink="/statistiche" class="quick-card">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" /><path d="M8 17v-6" /><path d="M13 17V7" /><path d="M18 17v-4" />
+              </svg>
+            </div>
+            <div>
+              <div class="quick-title">Statistiche</div>
+              <div class="quick-sub">Riepilogo per mese e categoria</div>
+            </div>
+            <svg class="quick-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+          </a>
+        </div>
+      </div>
+    }
+  }
+}

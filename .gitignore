@@ -1,0 +1,21 @@
+# Vale per tutte le cartelle (backend e frontend)
+
+# dipendenze: si reinstallano con npm install
+node_modules/
+
+# file compilati
+dist/
+.angular/
+out-tsc/
+
+# impostazioni private (password di Atlas, segreto JWT): MAI su GitHub
+.env
+.env.*
+!.env.example
+
+# file del sistema e degli editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

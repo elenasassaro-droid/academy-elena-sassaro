@@ -1,0 +1,2 @@
+/* riquadro bianco del form sopra lo sfondo verde */
+.card { border: 0; border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2); }
